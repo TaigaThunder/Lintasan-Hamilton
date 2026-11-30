@@ -11,6 +11,7 @@
   <button id="tPanel">Sembunyikan panel</button>
   <aside>
     <h1>Lintasan &amp; Sirkuit Hamilton</h1>
+    <p class="redup">Studi kasus: rute wisata antarkota di Pulau Jawa</p>
     <nav class="tab"><button id="tPeta" class="utama">Peta</button><button id="tGraf">Graf</button></nav>
 
     <div id="isi">
@@ -65,6 +66,14 @@
   </aside>
   <main>
     <div id="map"></div>
+    <!-- Penunjuk kompas (utara selalu di atas) -->
+    <svg id="kompas" viewBox="0 0 100 100" role="img" aria-label="Kompas: utara di atas">
+      <circle cx="50" cy="50" r="48"/>
+      <polygon class="utara" points="50,20 60,50 40,50"/>
+      <polygon class="selatan" points="50,80 60,50 40,50"/>
+      <text x="50" y="15">U</text><text x="87" y="50">T</text>
+      <text x="50" y="87">S</text><text x="13" y="50">B</text>
+    </svg>
     <svg id="svgGraf" hidden></svg>
   </main>
 
