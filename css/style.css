@@ -96,3 +96,11 @@ aside h1 + p.redup { margin: 0 -14px 4px; padding: 0 18px 16px; }
 aside .tab { position: static; transform: none; margin: 12px 0 0; padding: 5px; background: #1e293b; border: 1px solid #334155; border-radius: 999px; box-shadow: none; }
 aside .tab button:not(.utama) { border-color: transparent; }
 #svgGraf { padding-top: 0; }
+
+/* Penunjuk kompas */
+#kompas { position: absolute; z-index: 1000; top: 14px; right: 14px; width: 84px; height: 84px; pointer-events: none; filter: drop-shadow(0 2px 6px #0004); }
+#kompas circle { fill: #fff; stroke: #334155; stroke-width: 2; }
+#kompas .utara { fill: #e11d48; }
+#kompas .selatan { fill: #64748b; }
+#kompas text { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+@media (max-width: 760px) { #kompas { width: 60px; height: 60px; } }
