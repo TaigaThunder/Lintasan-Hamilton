@@ -43,7 +43,7 @@ function pilih(i) {
   jeda();
   pilihan = i;
   const r = aktif();
-  langkah = r ? r.rute.length - 1 : 0;   
+  langkah = r ? r.rute.length - 1 : 0;  
   let rincian = '';
   if (r) {
     const baris = r.rute.slice(1).map((k, j) =>
@@ -53,49 +53,12 @@ function pilih(i) {
   }
   $('hasil').innerHTML = `
     ${rincian}`;
-  $('cekRute').innerHTML = r ? htmlPeriksa(periksaRute(graf, r.rute)) : '<p class="redup">Tidak ada rute untuk diperiksa.</p>';
   [...$('alternatif').children].forEach((tr, j) => tr.classList.toggle('aktif', j === i));
   gambar();
 }
 
-// ===== Pemeriksa Hamilton =====
-const NAMA_JENIS = { sirkuit: 'Sirkuit Hamilton', lintasan: 'Lintasan Hamilton (bukan sirkuit)', bukan: 'Bukan lintasan maupun sirkuit Hamilton' };
-
-function htmlPeriksa(p) {
-  const tanda = c => c.ok === null ? '•' : c.ok ? '✓' : '✗';
-  const kelas = c => c.ok === null ? 'info' : c.ok ? 'ya' : 'tidak';
-  return `<p class="lencana ${p.jenis}">${p.jenis === 'bukan' ? '✗' : '✓'} ${NAMA_JENIS[p.jenis]}</p>
-    <ul class="pc-list">${p.cek.map(c => `<li class="${kelas(c)}">${tanda(c)} ${c.teks}</li>`).join('')}</ul>
-    ${p.bobot ? `<p class="redup">Total bobot: <b>${p.bobot} km</b></p>` : ''}`;
-}
-
-function tampilVonisGraf() {
-  const s = hasil.sirkuit.length > 0, l = hasil.lintasan.length > 0;
-  $('vonisGraf').innerHTML = `<p class="lencana ${s ? 'sirkuit' : 'bukan'}">${s ? '✓ Graf ini PUNYA sirkuit Hamilton' : '✗ Graf ini TIDAK punya sirkuit Hamilton'}</p>
-    <p class="redup">Dari ${awal}: ${hasil.lintasan.length} lintasan Hamilton, ${hasil.sirkuit.length / 2 | 0} sirkuit (tanpa arah). Lintasan Hamilton ${l ? 'ada' : 'tidak ada'}.</p>`;
-}
-
-let rutaSendiri = [];
-function tampilRutaSendiri() {
-  $('rutaSendiri').textContent = rutaSendiri.length ? rutaSendiri.join(' → ') : '(belum ada kota)';
-}
-
-function pasangPemeriksa() {
-  $('chips').innerHTML = Object.keys(graf).sort().map(k => `<button data-k="${k}">${k}</button>`).join('');
-  $('chips').onclick = e => {
-    if (!e.target.dataset.k) return;
-    rutaSendiri.push(e.target.dataset.k);
-    $('hasilManual').innerHTML = '';
-    tampilRutaSendiri();
-  };
-  $('mHapus').onclick = () => { rutaSendiri.pop(); $('hasilManual').innerHTML = ''; tampilRutaSendiri(); };
-  $('mKosong').onclick = () => { rutaSendiri = []; $('hasilManual').innerHTML = ''; tampilRutaSendiri(); };
-  $('mPeriksa').onclick = () => { $('hasilManual').innerHTML = htmlPeriksa(periksaRute(graf, rutaSendiri)); };
-}
-
 function hitung() {
   hasil = cariHamilton(graf, awal);
-  tampilVonisGraf();
   daftar = hasil[mode];
   $('alternatif').innerHTML = daftar.slice(0, 5).map((r, i) =>
     `<tr><td>${i + 1}${i === 0 ? ' (terpendek)' : ''}</td><td>${r.bobot}</td><td>+${r.bobot - daftar[0].bobot}</td></tr>`
@@ -145,9 +108,9 @@ async function mulai() {
   $('sisi').innerHTML = '<ol>' + sisi.map(s => `<li>${s.asal} – ${s.tujuan}: ${s.jarak} km</li>`).join('') + '</ol>';
   gambarGraf(sisi);
   pasangKontrol();
-  pasangPemeriksa();
   hitung();
   await muatJalan(sisi, t => $('status').textContent = t, gambar);
 }
 
 mulai().catch(err => $('status').textContent = 'Gagal memuat: ' + err.message);
+
