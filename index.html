@@ -42,6 +42,25 @@
     </section>
 
     <section class="kartu">
+      <div class="judul">Pemeriksa Hamilton</div>
+      <div id="vonisGraf"></div>
+      <div class="judul kecil">Rute yang ditampilkan</div>
+      <div id="cekRute"></div>
+      <details>
+        <summary class="judul kecil">Coba rute sendiri</summary>
+        <p class="redup">Klik kota berurutan. Klik kota awal lagi di akhir untuk menutup sirkuit.</p>
+        <div id="chips"></div>
+        <p id="rutaSendiri" class="redup">(belum ada kota)</p>
+        <div class="baris">
+          <button id="mPeriksa" class="utama">Periksa</button>
+          <button id="mHapus">Hapus terakhir</button>
+          <button id="mKosong">Kosongkan</button>
+        </div>
+        <div id="hasilManual"></div>
+      </details>
+    </section>
+
+    <section class="kartu">
       <div class="judul">Perbandingan alternatif rute</div>
       <p class="redup">Klik baris untuk menampilkan di peta.</p>
       <table>
@@ -65,7 +84,6 @@
   </aside>
   <main>
     <div id="map"></div>
-    <!-- Penunjuk kompas (utara selalu di atas) -->
     <svg id="kompas" viewBox="0 0 100 100" role="img" aria-label="Kompas: utara di atas">
       <circle cx="50" cy="50" r="48"/>
       <polygon class="utara" points="50,20 60,50 40,50"/>
